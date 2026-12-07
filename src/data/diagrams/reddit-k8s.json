@@ -1,0 +1,30 @@
+{
+  "title": "Architecture: Reddit clone on a multi-node Kubernetes cluster",
+  "description": "A developer pushes to a GitHub repository holding the app and its Helm chart. GitHub Actions builds an image, pushes it to a registry and deploys the chart to the cluster. Inside the multi-node Kubernetes cluster, users connect over HTTPS to an Ingress that terminates TLS, which routes to a Service in front of a Deployment of web pods. A Horizontal Pod Autoscaler scales the Deployment, and pods pull their image from the registry.",
+  "size": [960, 400],
+  "zones": [
+    { "x": 300, "y": 160, "w": 640, "h": 226, "label": "Kubernetes cluster · multi-node" }
+  ],
+  "nodes": [
+    { "id": "dev", "x": 20, "y": 40, "title": "Developer", "sub": "git push", "note": "Pushes to GitHub, which triggers the pipeline." },
+    { "id": "repo", "x": 210, "y": 40, "title": "GitHub repo", "sub": "app + Helm chart", "note": "Application code and the Helm chart that describes how it runs in the cluster." },
+    { "id": "gha", "x": 400, "y": 40, "title": "GitHub Actions", "sub": "build · push · deploy", "note": "Builds the container image, pushes it and deploys the chart. <span class=\"ph\">[CONFIRM: exact jobs, e.g. tests, image scan, helm upgrade]</span>" },
+    { "id": "reg", "x": 590, "y": 40, "title": "Image registry", "sub": "tagged images", "note": "Holds the built images. Docker Hub; the Deployment pulls the image from there." },
+    { "id": "users", "x": 20, "y": 230, "title": "Users", "sub": "HTTPS", "note": "Reach the app over HTTPS." },
+    { "id": "ingress", "x": 340, "y": 230, "title": "Ingress", "sub": "TLS termination", "note": "Terminates TLS and routes requests by host and path. <span class=\"ph\">[CONFIRM: ingress controller and certificate source, e.g. ingress-nginx + cert-manager]</span>" },
+    { "id": "svc", "x": 530, "y": 230, "title": "Service", "sub": "stable endpoint", "note": "Gives the web pods one stable address inside the cluster." },
+    { "id": "deploy", "x": 720, "y": 230, "title": "Deployment", "sub": "web pods × N", "note": "Web pods with health checks, spread across the cluster's nodes." },
+    { "id": "hpa", "x": 720, "y": 316, "title": "HPA", "sub": "scales on load", "note": "Horizontal Pod Autoscaler adds and removes pods as load changes. <span class=\"ph\">[CONFIRM: target metric and min/max replicas]</span>" }
+  ],
+  "edges": [
+    { "from": "dev", "to": "repo", "d": "M170 68H208" },
+    { "from": "repo", "to": "gha", "d": "M360 68H398" },
+    { "from": "gha", "to": "reg", "d": "M550 68H588", "label": "push", "lx": 569, "ly": 60 },
+    { "from": "gha", "to": "ingress", "d": "M475 96V158", "dashed": true, "label": "helm upgrade", "lx": 483, "ly": 132, "anchor": "start" },
+    { "from": "reg", "to": "deploy", "d": "M665 96V130H795V228", "label": "pull image", "lx": 803, "ly": 150, "anchor": "start" },
+    { "from": "users", "to": "ingress", "d": "M170 258H338", "label": "HTTPS", "lx": 254, "ly": 250 },
+    { "from": "ingress", "to": "svc", "d": "M490 258H528" },
+    { "from": "svc", "to": "deploy", "d": "M680 258H718" },
+    { "from": "hpa", "to": "deploy", "d": "M795 316V288", "label": "scales", "lx": 803, "ly": 306, "anchor": "start" }
+  ]
+}

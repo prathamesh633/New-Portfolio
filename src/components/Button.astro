@@ -1,0 +1,19 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'default';
+  size?: 'sm' | 'md';
+  icon?: IconName;
+  download?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'default', size = 'md', icon, download = false, class: className = '' } = Astro.props;
+const classes = ['btn', variant === 'primary' && 'btn-primary', size === 'sm' && 'btn-sm', className].filter(Boolean).join(' ');
+---
+<a class={classes} href={href} download={download || undefined}>
+  <slot />
+  {icon && <Icon name={icon} />}
+</a>

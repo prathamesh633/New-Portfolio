@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../data/site';
+import { url } from '../lib/text';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+<div class="project-links">
+  {project.caseStudy && (
+    <a class="arrow-link" href={url(`projects/${project.slug}/`)}>Case study <Icon name="arrow" /></a>
+  )}
+  {project.repo && <a class="arrow-link" href={project.repo}>Source <Icon name="external" /></a>}
+  {project.demo && <a class="arrow-link" href={project.demo}>Live <Icon name="external" /></a>}
+</div>

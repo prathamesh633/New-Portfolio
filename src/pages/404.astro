@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { person } from '../data/site';
+import { url } from '../lib/text';
+---
+<Base title={`404 · Page not found · ${person.name}`} description="This page does not exist." ogTitle="Page not found" noindex>
+  <main id="main">
+    <section class="hero" aria-labelledby="nf-title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">HTTP 404</p>
+        <h1 id="nf-title">Nothing is deployed at this path.</h1>
+        <p class="lede">The page may have moved when this site was rebuilt.</p>
+        <div class="btn-row">
+          <Button href={url()} variant="primary">Go to the home page</Button>
+          <Button href={url('#projects')}>See the projects</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

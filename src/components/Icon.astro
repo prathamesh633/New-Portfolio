@@ -1,0 +1,40 @@
+---
+// Interface icons drawn on a 16px grid with a 1.5px stroke, plus brand marks.
+import { iconPath } from '../lib/icons';
+
+export type IconName =
+  | 'arrow' | 'external' | 'download' | 'copy' | 'menu' | 'close' | 'sun' | 'moon' | 'mail' | 'github' | 'linkedin';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+const stroke: Record<string, string> = {
+  arrow: 'M2 8h11M9 4l4 4-4 4',
+  external: 'M5 3h8v8M13 3 3 13',
+  download: 'M8 2v9M4 7l4 4 4-4M2 14h12',
+  copy: 'M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3',
+  menu: 'M2 4.5h12M2 8h12M2 11.5h12',
+  close: 'M3 3l10 10M13 3 3 13',
+  moon: 'M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7Z',
+  mail: 'M1.75 3.75h12.5v8.5H1.75zM2 4l6 5 6-5',
+  linkedin: 'M2.5 2.5h11v11h-11zM5.25 7v4M5.25 5v.01M7.75 11V7m0 1.75c0-1 .75-1.75 1.75-1.75s1.5.75 1.5 1.75V11',
+};
+const github = iconPath('github');
+---
+{name === 'sun' ? (
+  <svg class={`icon icon-${name} ${className}`} viewBox="0 0 16 16" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="8" cy="8" r="3" />
+      <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" />
+    </g>
+  </svg>
+) : name === 'github' ? (
+  <svg class={`icon icon-${name} ${className}`} viewBox="0 0 24 24" aria-hidden="true"><path d={github} fill="currentColor" /></svg>
+) : (
+  <svg class={`icon icon-${name} ${className}`} viewBox="0 0 16 16" aria-hidden="true">
+    <path d={stroke[name]} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}

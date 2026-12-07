@@ -1,0 +1,32 @@
+---
+// Interactive architecture diagram: SVG plus a numbered legend. Hovering or
+// focusing a node or legend entry highlights the matching parts (src/scripts/main.ts).
+import { diagramBody, loadDiagram, num } from '../lib/diagram';
+import { rich } from '../lib/text';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const spec = loadDiagram(name);
+const id = `dg-${name}`;
+---
+<figure class="diagram">
+  <div class="diagram-canvas">
+    <svg viewBox={`0 0 ${spec.size[0]} ${spec.size[1]}`} role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+      <title id={`${id}-title`}>{spec.title}</title>
+      <desc id={`${id}-desc`}>{spec.description}</desc>
+      <Fragment set:html={diagramBody(spec, id)} />
+    </svg>
+  </div>
+  <ol class="diagram-legend">
+    {spec.nodes.map((node, i) => (
+      <li data-ref={node.id} tabindex="0">
+        <span class="mono">{num(i)}</span>
+        <span><strong>{node.title}.</strong> <Fragment set:html={rich(node.note.replace(/<span class="ph">([^<]*)<\/span>/g, '$1'))} /></span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="diagram-key">Hover a component, or tab through the list, to trace it in the diagram. A dashed outline marks a detail still to confirm.</figcaption>
+</figure>

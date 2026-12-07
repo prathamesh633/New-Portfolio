@@ -1,0 +1,254 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import HeroBackground from '../components/HeroBackground.astro';
+import Stats from '../components/Stats.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FilterTabs from '../components/FilterTabs.astro';
+import Timeline from '../components/Timeline.astro';
+import TechStack from '../components/TechStack.astro';
+import GitHubActivity from '../components/GitHubActivity.astro';
+import portrait from '../assets/img/profile.png';
+import {
+  about,
+  categories,
+  credentials,
+  education,
+  experience,
+  person,
+  projects,
+  skills,
+  type Stat,
+} from '../data/site';
+import { monthsBetween, rich, url } from '../lib/text';
+
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+const filters = [
+  { value: 'all', label: 'All', count: others.length },
+  ...categories
+    .map((c) => ({ value: c, label: c, count: others.filter((p) => p.categories.includes(c)).length }))
+    .filter((f) => f.count > 0),
+];
+
+const months = experience.reduce((sum, role) => sum + monthsBetween(role.start, role.end), 0);
+const stats: Stat[] = [
+  { value: Math.floor(months / 12), suffix: '+', label: 'years in DevOps roles' },
+  { value: projects.length, label: 'projects documented here' },
+  { value: 200, suffix: '+', label: 'deployment workflows migrated' },
+  { value: '[ADD NUMBER]', label: 'certifications' },
+];
+
+const resume = url(person.resumeFile);
+const pipeline = [
+  ['lint', 'ESLint, Stylelint, astro check'],
+  ['build', 'Astro → static dist/'],
+  ['validate', 'html-validate on every page'],
+  ['audit', 'Lighthouse CI ≥ 90'],
+  ['gate', 'no placeholders left'],
+  ['deploy', 'GitHub Pages, master only'],
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: person.title,
+  url: new URL(url(), Astro.site).href,
+  email: `mailto:${person.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Nagpur', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'G.H. Raisoni College of Engineering' },
+  knowsAbout: ['CI/CD', 'Kubernetes', 'Terraform', 'AWS', 'GitHub Actions', 'Prometheus', 'Docker'],
+  sameAs: [person.linkedin, person.github],
+};
+---
+<Base
+  title={`${person.name} · ${person.title}`}
+  description="DevOps engineer building CI/CD pipelines, Kubernetes platforms and the monitoring around them. Projects with architecture diagrams, experience and contact details."
+  jsonLd={jsonLd}
+>
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <HeroBackground />
+      <div class="wrap">
+        <div class="hero-inner" data-reveal>
+          <p class="status eyebrow">{person.availability}</p>
+          <h1 id="hero-title" class="hero-name">{person.name}</h1>
+          <p class="hero-role"><strong>{person.title}</strong><span>{person.location}</span></p>
+          <p class="hero-tagline">{person.tagline}</p>
+          <p class="hero-intro">{person.intro}</p>
+          <div class="hero-actions">
+            <div class="btn-row">
+              <Button href="#projects" variant="primary" icon="arrow">View projects</Button>
+              <Button href={resume} icon="download" download>Resume</Button>
+              <Button href="#contact">Contact</Button>
+            </div>
+            <ul class="social-list">
+              <li><a class="icon-btn" href={person.github} aria-label="GitHub"><Icon name="github" /></a></li>
+              <li><a class="icon-btn" href={person.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a></li>
+              <li><a class="icon-btn" href={`mailto:${person.email}`} aria-label="Email"><Icon name="mail" /></a></li>
+            </ul>
+          </div>
+        </div>
+        <Stats stats={stats} />
+      </div>
+    </section>
+
+    <Section
+      id="projects"
+      index="01"
+      label="Projects"
+      title="Selected work"
+      intro="Three projects written up as case studies, each with an architecture diagram, the decisions behind it and what came out of it. More from GitHub below."
+    >
+      <div class="featured-list">
+        {featured.map((project, i) => <FeaturedProject project={project} index={i} />)}
+      </div>
+
+      <div class="more-projects">
+        <div class="more-head">
+          <h3>More projects</h3>
+          <p class="grid-status" aria-live="polite" data-grid-status>{others.length} projects</p>
+        </div>
+        <FilterTabs target="project-grid" options={filters} />
+        <div id="project-grid" class="project-grid">
+          {others.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </Section>
+
+    <Section id="experience" index="02" label="Experience" title="Where I've worked">
+      <Timeline roles={experience} />
+
+      <div class="creds">
+        <div class="card cred-block" data-reveal>
+          <h3 class="eyebrow">Education</h3>
+          <ul class="cred-list">
+            {education.map((item) => (
+              <li>
+                <h4>{item.degree}</h4>
+                <p class="cred-meta">{item.school} · {item.period} · {item.detail}</p>
+                {item.note && <p>{item.note}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="card cred-block" data-reveal>
+          <h3 class="eyebrow">Certifications &amp; courses</h3>
+          <ul class="cred-list">
+            {credentials.map((item) => (
+              <li>
+                <h4 set:html={rich(item.name)} />
+                <p class="cred-meta"><Fragment set:html={rich(item.issuer)} /> · <Fragment set:html={rich(item.year)} /></p>
+                {item.url ? <a class="arrow-link" href={item.url}>Credential <Icon name="external" /></a> : item.note && <p set:html={rich(item.note)} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
+
+    <Section id="about" index="03" label="About" title="About me">
+      <div class="about-grid">
+        <div class="about-main" data-reveal>
+          <Image class="portrait" src={portrait} width={224} height={224} alt={`Portrait of ${person.name}`} loading="lazy" />
+          <div class="prose">{about.paragraphs.map((p) => <p set:html={rich(p)} />)}</div>
+        </div>
+        <aside class="card snapshot" aria-labelledby="snapshot-title" data-reveal>
+          <h3 id="snapshot-title" class="eyebrow">Snapshot</h3>
+          <dl>
+            {about.snapshot.map(([key, value]) => (
+              <div><dt>{key}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+
+      <div class="card build-block" data-reveal>
+        <div class="build-head">
+          <p class="eyebrow">Proof of work</p>
+          <h3>How I built and deploy this portfolio</h3>
+          <p class="prose">
+            This site runs like a small production service. Every push and pull request goes through the pipeline below;
+            only <code>master</code> deploys, and a release gate refuses to ship while any placeholder is left.
+          </p>
+        </div>
+        <ol class="pipeline-flow">
+          {pipeline.map(([stage, detail]) => (
+            <li><b class="status">{stage}</b><span>{detail}</span></li>
+          ))}
+        </ol>
+        <dl class="build-facts">
+          <div><dt class="eyebrow">Stack</dt><dd>Astro, TypeScript, hand-written CSS</dd></div>
+          <div><dt class="eyebrow">CI/CD</dt><dd>GitHub Actions, one workflow</dd></div>
+          <div><dt class="eyebrow">Hosting</dt><dd>GitHub Pages</dd></div>
+        </dl>
+        <div class="btn-row">
+          <Button href={person.sourceRepo} icon="external">Source on GitHub</Button>
+          <Button href={`${person.sourceRepo}/actions/workflows/ci.yml`} icon="external">Pipeline runs</Button>
+        </div>
+      </div>
+    </Section>
+
+    <Section
+      id="stack"
+      index="04"
+      label="Tech stack"
+      title="Tools I work with"
+      intro="Grouped by what they're for. Where I've used each one is in the projects and experience above."
+    >
+      <TechStack groups={skills} />
+    </Section>
+
+    <Section id="activity" index="05" label="GitHub" title="Recent activity">
+      <GitHubActivity />
+    </Section>
+
+    <Section id="contact" index="06" label="Contact" title="Let's talk">
+      <div class="card contact-card" data-reveal>
+        <div class="about-main">
+          <p class="status eyebrow">{person.availability}</p>
+          <p class="lede">
+            Hiring for a DevOps or platform role? Email is the fastest way to reach me. I'm open to full-time work,
+            remote or with relocation.
+          </p>
+          <div class="btn-row">
+            <Button href={`mailto:${person.email}`} variant="primary" icon="mail">Email me</Button>
+            <Button href={resume} icon="download" download>Resume</Button>
+          </div>
+        </div>
+        <dl class="contact-list">
+          <div class="contact-row">
+            <dt>Email</dt>
+            <dd><a href={`mailto:${person.email}`}>{person.email}</a> <span class="copy-status" role="status"></span></dd>
+            <dd>
+              <button class="icon-btn" type="button" data-copy={person.email} aria-label="Copy email address">
+                <Icon name="copy" />
+              </button>
+            </dd>
+          </div>
+          <div class="contact-row">
+            <dt>LinkedIn</dt>
+            <dd><a href={person.linkedin}>linkedin.com/in/prathamesh633</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>GitHub</dt>
+            <dd><a href={person.github}>github.com/prathamesh633</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Resume</dt>
+            <dd><a href={resume} download>Download PDF</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Based in</dt>
+            <dd>{person.location}</dd>
+          </div>
+        </dl>
+      </div>
+    </Section>
+  </main>
+</Base>

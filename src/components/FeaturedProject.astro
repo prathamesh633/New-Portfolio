@@ -1,0 +1,32 @@
+---
+import Chip from './Chip.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import type { Project } from '../data/site';
+import { diagramBody, loadDiagram } from '../lib/diagram';
+import { rich, url } from '../lib/text';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const spec = project.caseStudy ? loadDiagram(project.caseStudy.diagram) : undefined;
+const href = project.caseStudy ? url(`projects/${project.slug}/`) : project.repo;
+---
+<article class="card featured" data-reveal>
+  <div class="featured-visual grid-texture" aria-hidden="true">
+    {spec && <svg viewBox={`0 0 ${spec.size[0]} ${spec.size[1]}`} set:html={diagramBody(spec, `thumb-${project.slug}`)} />}
+  </div>
+  <div class="featured-body">
+    <p class="chip-list">
+      <span class="badge">Featured</span>
+      <span class="eyebrow">{String(index + 1).padStart(2, '0')} · {project.categories.join(' · ')}</span>
+    </p>
+    <h3><a href={href}>{project.title}</a></h3>
+    <p class="project-summary">{project.summary}</p>
+    <p class="impact"><b>Impact</b> <span set:html={rich(project.impact)} /></p>
+    <Chip items={project.tech} />
+    <ProjectLinks project={project} />
+  </div>
+</article>

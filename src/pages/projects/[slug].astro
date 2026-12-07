@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chip from '../../components/Chip.astro';
+import Diagram from '../../components/Diagram.astro';
+import { projects, person, CONFIRM_DECISIONS, type Project, type CaseStudy } from '../../data/site';
+import { plain, rich, url } from '../../lib/text';
+
+export function getStaticPaths() {
+  const studies = projects.filter((p): p is Project & { caseStudy: CaseStudy } => Boolean(p.caseStudy));
+  return studies.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, index: i, prev: studies[i - 1], next: studies[i + 1] },
+  }));
+}
+
+interface Props {
+  project: Project & { caseStudy: CaseStudy };
+  index: number;
+  prev?: Project;
+  next?: Project;
+}
+
+const { project, index, prev, next } = Astro.props;
+const cs = project.caseStudy;
+const n = String(index + 1).padStart(2, '0');
+const sections = ['Context', 'Architecture', 'Stack', 'Decisions', 'Outcome'];
+---
+<Base title={`${cs.metaTitle} · ${person.name}`} description={cs.metaDescription} ogTitle={cs.metaTitle} bodyClass="cs-page">
+  <main id="main">
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <div class="wrap cs-hero-grid">
+        <div class="cs-hero-copy">
+          <p class="breadcrumb"><a href={url('#projects')}>Projects</a> / case study {n}</p>
+          <h1 id="cs-title">{project.title}</h1>
+          <p class="lede" set:html={rich(cs.lede)} />
+        </div>
+        <aside class="card cs-meta" aria-label="Project details">
+          <dl class="meta">
+            <dt>Role</dt>
+            <dd set:html={rich(cs.role)} />
+            <dt>When</dt>
+            <dd set:html={rich(cs.when)} />
+            <dt>Impact</dt>
+            <dd class="cs-result" set:html={rich(project.impact)} />
+            <dt>Stack</dt>
+            <dd><Chip items={project.tech} /></dd>
+            {project.repo && (<><dt>Repo</dt><dd><a href={project.repo}>Source on GitHub</a></dd></>)}
+            {project.demo && (<><dt>Demo</dt><dd><a href={project.demo}>Live demo</a></dd></>)}
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    {sections.map((label, i) => (
+      <section class="section" aria-labelledby={`sec-${i}`}>
+        <div class="wrap doc">
+          <div class="doc-aside" aria-hidden="true"><span class="sec-num">0{i + 1}</span><span class="sec-label">{label}</span></div>
+          <div class="doc-body" data-reveal>
+            {label === 'Context' && (
+              <>
+                <h2 id={`sec-${i}`}>Problem and context</h2>
+                <div class="prose">{cs.context.map((p) => <p set:html={rich(p)} />)}</div>
+              </>
+            )}
+            {label === 'Architecture' && (
+              <>
+                <h2 id={`sec-${i}`}>Architecture</h2>
+                <Diagram name={cs.diagram} />
+              </>
+            )}
+            {label === 'Stack' && (
+              <>
+                <h2 id={`sec-${i}`}>Stack and tools</h2>
+                <div class="table-wrap">
+                  <table class="spec-table">
+                    <thead><tr><th scope="col">Layer</th><th scope="col">Tools</th></tr></thead>
+                    <tbody>{cs.stack.map(([layer, tools]) => <tr><td>{layer}</td><td set:html={rich(tools)} /></tr>)}</tbody>
+                  </table>
+                </div>
+              </>
+            )}
+            {label === 'Decisions' && (
+              <>
+                <div class="doc-head">
+                  <h2 id={`sec-${i}`}>Key decisions and trade-offs</h2>
+                  <p class="prose" set:html={rich(CONFIRM_DECISIONS)} />
+                </div>
+                <ol class="decision-list">
+                  {cs.decisions.map((d) => (
+                    <li class="decision">
+                      <h3>{d.title}</h3>
+                      <p set:html={rich(d.body)} />
+                      <p class="tradeoff"><b>Trade-off</b> <span set:html={rich(d.tradeoff)} /></p>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+            {label === 'Outcome' && (
+              <>
+                <h2 id={`sec-${i}`}>Outcome</h2>
+                <div class="table-wrap">
+                  <table class="spec-table">
+                    <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+                    <tbody>{cs.outcome.map(([measure, result]) => <tr><td>{measure}</td><td set:html={rich(result)} /></tr>)}</tbody>
+                  </table>
+                </div>
+                <nav class="pager" aria-label="Case studies">
+                  {prev ? (
+                    <a href={url(`projects/${prev.slug}/`)}><span class="eyebrow">Previous</span>{plain(prev.title)}</a>
+                  ) : (
+                    <a href={url('#projects')}><span class="eyebrow">Back</span>All projects</a>
+                  )}
+                  {next ? (
+                    <a href={url(`projects/${next.slug}/`)}><span class="eyebrow">Next</span>{plain(next.title)}</a>
+                  ) : (
+                    <a href={url('#projects')}><span class="eyebrow">Back</span>All projects</a>
+                  )}
+                </nav>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>

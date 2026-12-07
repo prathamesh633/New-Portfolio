@@ -1,0 +1,61 @@
+/* Design tokens. Palette is fixed: each colour is light-dark(light, dark).
+   New tokens below the core palette are only tints mixed from it. */
+:root {
+  color-scheme: light dark;
+
+  /* Core palette (unchanged) */
+  --bg: light-dark(#f6f5f1, #111316);
+  --surface: light-dark(#fff, #171a1e);
+  --surface-2: light-dark(#eeece6, #1e2227);
+  --ink: light-dark(#16181d, #e8e6e1);
+  --ink-2: light-dark(#454a52, #b1b4ba);
+  --ink-3: light-dark(#62666e, #8d9199);
+  --rule: light-dark(#dcd9d0, #272b31);
+  --rule-strong: light-dark(#b4b0a5, #41464e);
+  --accent: light-dark(#b0440a, #f2a93b);
+  --accent-tint: light-dark(#fbeee3, #2b2217);
+  --ok: light-dark(#2e7a3c, #6cc287);
+
+  /* Tints mixed from the palette */
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 45%, var(--rule));
+  --shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--ink) 22%, transparent);
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.25rem;
+  --text-lg: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  --text-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-2xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --leading-tight: 1.08;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+
+  /* Space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Shape, layout, motion */
+  --radius: 4px;
+  --border: 1px solid var(--rule);
+  --wrap: 74rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --nav-h: 3.25rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

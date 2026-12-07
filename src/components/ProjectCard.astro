@@ -1,0 +1,34 @@
+---
+import Chip from './Chip.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import type { Project } from '../data/site';
+import { rich, url } from '../lib/text';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const href = project.caseStudy ? url(`projects/${project.slug}/`) : project.repo;
+const repoPath = project.repo?.replace('https://github.com/', '') ?? project.slug;
+const [owner, repo] = repoPath.split('/');
+---
+<article class="card project-card" data-categories={project.categories.join('|')} data-reveal>
+  <div class="card-visual" aria-hidden="true">
+    <span class="badge">{project.categories[0]}</span>
+    <span class="repo">{owner}/<b>{repo}</b></span>
+  </div>
+  <div class="card-body">
+    <h3><a class="stretched" href={href}>{project.title}</a></h3>
+    <p class="project-summary">{project.summary}</p>
+    <p class="impact"><b>Impact</b> <span set:html={rich(project.impact)} /></p>
+    <Chip items={project.tech} />
+    {project.highlights && (
+      <details class="card-details">
+        <summary>Details</summary>
+        <ul>{project.highlights.map((item) => <li set:html={rich(item)} />)}</ul>
+      </details>
+    )}
+    <ProjectLinks project={project} />
+  </div>
+</article>

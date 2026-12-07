@@ -1,0 +1,26 @@
+{
+  "title": "Architecture: Flask service with a multi-stage image and Prometheus metrics",
+  "description": "The Flask source goes through a multi-stage Docker build: a builder stage installs dependencies and a slim Alpine runtime stage produces an image under 85 MB. The image runs as a container on AWS. Users send HTTP requests to the Flask container, Prometheus scrapes its metrics endpoint, and Grafana queries Prometheus for dashboards.",
+  "size": [960, 360],
+  "zones": [
+    { "x": 20, "y": 20, "w": 560, "h": 124, "label": "Docker build · multi-stage" },
+    { "x": 300, "y": 180, "w": 640, "h": 164, "label": "AWS" }
+  ],
+  "nodes": [
+    { "id": "src", "x": 40, "y": 60, "title": "Source", "sub": "app + requirements", "note": "Flask application and its Python dependencies." },
+    { "id": "builder", "x": 220, "y": 60, "title": "Builder stage", "sub": "install deps", "note": "Installs dependencies with the full toolchain. Nothing from this stage ships except what is copied out." },
+    { "id": "runtime", "x": 400, "y": 60, "title": "Runtime stage", "sub": "Alpine · <85 MB", "note": "Final Alpine-based stage with only the runtime and the app, giving an image under 85 MB." },
+    { "id": "users", "x": 20, "y": 236, "title": "Users", "sub": "HTTP requests", "note": "Send requests to the service." },
+    { "id": "app", "x": 340, "y": 236, "title": "Flask app", "sub": "health + /metrics", "note": "Exposes health-check endpoints for probes and a metrics endpoint for Prometheus. <span class=\"ph\">[CONFIRM: AWS service (EC2? ECS?), endpoint paths, WSGI server]</span>" },
+    { "id": "prom", "x": 560, "y": 236, "title": "Prometheus", "sub": "scrapes /metrics", "note": "Pulls metrics from the app on a fixed interval. <span class=\"ph\">[CONFIRM: which metrics you exposed, e.g. request rate, latency, errors]</span>" },
+    { "id": "graf", "x": 770, "y": 236, "title": "Grafana", "sub": "dashboards", "unconfirmed": true, "note": "Dashboards on top of Prometheus. <span class=\"ph\">[CONFIRM: did this project have Grafana dashboards or alerts? Remove this component if not]</span>" }
+  ],
+  "edges": [
+    { "from": "src", "to": "builder", "d": "M190 88H218" },
+    { "from": "builder", "to": "runtime", "d": "M370 88H398", "label": "copy", "lx": 384, "ly": 80 },
+    { "from": "runtime", "to": "app", "d": "M475 116V234", "label": "run", "lx": 483, "ly": 168, "anchor": "start" },
+    { "from": "users", "to": "app", "d": "M170 264H338", "label": "HTTP", "lx": 254, "ly": 256 },
+    { "from": "prom", "to": "app", "d": "M560 264H492", "label": "scrape", "lx": 526, "ly": 256 },
+    { "from": "graf", "to": "prom", "d": "M770 264H712", "label": "query", "lx": 741, "ly": 256 }
+  ]
+}

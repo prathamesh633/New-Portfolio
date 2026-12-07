@@ -1,0 +1,33 @@
+{
+  "title": "Architecture: Java app on AWS EKS deployed with ArgoCD",
+  "description": "A developer pushes to the application repository. A CI build produces a container image and pushes it to an image registry, and updates the image tag in a manifests repository. Inside an EKS cluster in an AWS VPC, ArgoCD watches the manifests repository and applies changes to a Deployment of Tomcat pods, which pull the image from the registry. Users reach the pods through a load balancer. Terraform provisions the VPC and EKS cluster.",
+  "size": [960, 430],
+  "zones": [
+    { "x": 300, "y": 196, "w": 640, "h": 222, "label": "AWS · VPC" },
+    { "x": 320, "y": 228, "w": 600, "h": 106, "label": "EKS cluster" }
+  ],
+  "nodes": [
+    { "id": "dev", "x": 20, "y": 60, "title": "Developer", "sub": "git push", "note": "Pushes application changes to Git." },
+    { "id": "repo", "x": 210, "y": 60, "title": "App repository", "sub": "app + Dockerfile", "note": "Java application source and the Dockerfile that packages it with Tomcat." },
+    { "id": "ci", "x": 400, "y": 60, "title": "CI build", "sub": "build + push image", "unconfirmed": true, "note": "Builds the application into a Tomcat image and pushes it. <span class=\"ph\">[CONFIRM: which CI tool, e.g. GitHub Actions or Jenkins]</span>" },
+    { "id": "reg", "x": 590, "y": 60, "title": "Image registry", "sub": "versioned images", "unconfirmed": true, "note": "Stores each image under an immutable tag. <span class=\"ph\">[CONFIRM: Amazon ECR or Docker Hub]</span>" },
+    { "id": "manifests", "x": 780, "y": 60, "title": "Manifests repo", "sub": "desired state", "unconfirmed": true, "note": "Kubernetes manifests in Git: the source of truth ArgoCD watches. <span class=\"ph\">[CONFIRM: separate repo or folder; Helm or plain YAML; how the image tag is bumped]</span>" },
+    { "id": "argocd", "x": 780, "y": 262, "title": "ArgoCD", "sub": "in-cluster sync", "note": "Runs inside the cluster, pulls the manifests and reconciles any drift. Releases happen by merging to Git, not by running kubectl." },
+    { "id": "deploy", "x": 550, "y": 262, "title": "Deployment", "sub": "Tomcat pods × N", "note": "Tomcat pods replaced with a rolling update, so new versions go out without downtime." },
+    { "id": "lb", "x": 340, "y": 262, "title": "Load balancer", "sub": "Service / Ingress", "unconfirmed": true, "note": "Exposes the application to users. <span class=\"ph\">[CONFIRM: Service of type LoadBalancer, or Ingress with the AWS Load Balancer Controller]</span>" },
+    { "id": "users", "x": 20, "y": 262, "title": "Users", "sub": "browser", "note": "Use the student management web app." },
+    { "id": "tf", "x": 20, "y": 352, "title": "Terraform", "sub": "VPC · EKS · IAM", "note": "Defines the network, cluster and node group as code. <span class=\"ph\">[CONFIRM: exact resources and remote state backend]</span>" }
+  ],
+  "edges": [
+    { "from": "dev", "to": "repo", "d": "M170 88H208" },
+    { "from": "repo", "to": "ci", "d": "M360 88H398" },
+    { "from": "ci", "to": "reg", "d": "M550 88H588", "label": "push", "lx": 569, "ly": 80 },
+    { "from": "ci", "to": "manifests", "d": "M475 60V36H855V58", "dashed": true, "label": "bump image tag", "lx": 665, "ly": 30 },
+    { "from": "manifests", "to": "argocd", "d": "M855 116V260", "label": "watch + sync", "lx": 863, "ly": 180, "anchor": "start" },
+    { "from": "argocd", "to": "deploy", "d": "M780 290H702", "label": "apply", "lx": 740, "ly": 282 },
+    { "from": "reg", "to": "deploy", "d": "M665 116V260", "label": "pull image", "lx": 673, "ly": 180, "anchor": "start" },
+    { "from": "lb", "to": "deploy", "d": "M490 290H548" },
+    { "from": "users", "to": "lb", "d": "M170 290H338", "label": "requests", "lx": 254, "ly": 282 },
+    { "from": "tf", "to": "deploy", "d": "M170 380H298", "dashed": true, "label": "provisions", "lx": 234, "ly": 372 }
+  ]
+}

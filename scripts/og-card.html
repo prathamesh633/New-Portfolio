@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social card</title>
+<style>
+  @font-face { font-family: "Plex"; src: url("../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2"); font-weight: 600; }
+  @font-face { font-family: "Plex"; src: url("../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2"); font-weight: 400; }
+  @font-face { font-family: "Plex Mono"; src: url("../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2"); }
+  html, body { margin: 0; width: 1200px; height: 630px; }
+  body {
+    box-sizing: border-box; padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between;
+    background: radial-gradient(#2a2e35 1px, transparent 1px) 0 0 / 24px 24px, #111316;
+    color: #e8e6e1; font-family: "Plex", sans-serif;
+  }
+  .eyebrow { font: 400 22px "Plex Mono", monospace; letter-spacing: .08em; color: #8d9199; text-transform: uppercase; }
+  h1 { margin: 24px 0 0; font-size: 76px; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; max-width: 15ch; }
+  .stages { display: flex; align-items: center; gap: 0; font: 400 22px "Plex Mono", monospace; color: #b1b4ba; }
+  .stage { padding: 12px 20px; border: 1px solid #41464e; border-radius: 4px; background: #171a1e; }
+  .stage::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 12px; border-radius: 50%; background: #6cc287; }
+  .link { width: 28px; border-top: 1px solid #41464e; }
+  .accent { color: #f2a93b; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="eyebrow">Prathamesh Bhujade <span class="accent">/</span> DevOps Engineer</div>
+    <h1>CI/CD pipelines, Kubernetes platforms and observability.</h1>
+  </div>
+  <div class="stages">
+    <span class="stage">lint</span><span class="link"></span><span class="stage">build</span><span class="link"></span><span class="stage">validate</span><span class="link"></span><span class="stage">audit</span><span class="link"></span><span class="stage">deploy</span>
+  </div>
+</body>
+</html>

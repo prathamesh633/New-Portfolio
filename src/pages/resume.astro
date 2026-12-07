@@ -1,0 +1,75 @@
+---
+// One-page résumé built from the same data as the site. `npm run resume`
+// prints it to public/Prathamesh-Bhujade-Resume.pdf.
+import Base from '../layouts/Base.astro';
+import { credentials, education, experience, person, projects, skills } from '../data/site';
+import { isPlaceholder, month, plain, url } from '../lib/text';
+
+const site = new URL(url(), Astro.site).href;
+// Only confirmed facts go on the résumé: skip anything that is still a placeholder.
+const known = (text: string) => !/\[(?:ADD|CONFIRM)\b/.test(text);
+const strip = (text: string) => plain(text.replace(/\s*\[(?:ADD|CONFIRM)\b[^\]]*\]/g, ''));
+const courses = credentials.filter((c) => known(c.name) && !isPlaceholder(c.issuer));
+---
+<Base title={`Résumé · ${person.name}`} description={`One-page résumé of ${person.name}: CI/CD, Kubernetes, infrastructure as code and observability.`} bodyClass="resume-page" chrome={false}>
+  <p class="resume-bar wrap">
+    <a href={url()}>&larr; Back to the site</a>
+    <a href={url(person.resumeFile)} download>Download PDF</a>
+  </p>
+  <main id="main" class="resume">
+    <header class="resume-head">
+      <h1>{person.name}</h1>
+      <p class="resume-role">{person.title} · CI/CD, Kubernetes, infrastructure as code, observability</p>
+      <p class="resume-contact mono">
+        <a href={`mailto:${person.email}`}>{person.email}</a>{' · '}
+        <a href={person.linkedin}>linkedin.com/in/prathamesh633</a>{' · '}
+        <a href={person.github}>github.com/prathamesh633</a>{' · '}
+        <a href={site}>prathamesh633.github.io/New-Portfolio</a>{' · '}{person.location}
+      </p>
+    </header>
+
+    <section aria-labelledby="r-summary">
+      <h2 id="r-summary">Summary</h2>
+      <p>{person.summary} {person.tagline}</p>
+    </section>
+
+    <section aria-labelledby="r-exp">
+      <h2 id="r-exp">Experience</h2>
+      {experience.map((role) => (
+        <div class="resume-item">
+          <p class="resume-line"><strong>{role.role} · {role.company}</strong><span>{month(role.start)} – {month(role.end)} · {role.location.split(',')[0]}</span></p>
+          <ul>
+            {role.bullets.filter(known).map((item) => <li>{plain(item)}</li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="r-projects">
+      <h2 id="r-projects">Projects</h2>
+      <ul>
+        {projects.filter((p) => p.caseStudy).map((p) => (
+          <li><strong>{p.title}.</strong> {strip(p.summary)}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="r-skills">
+      <h2 id="r-skills">Skills</h2>
+      <dl class="resume-skills">
+        {skills.map((group) => (<><dt>{group.name}</dt><dd>{group.skills.map((s) => s.name).join(', ')}</dd></>))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="r-edu">
+      <h2 id="r-edu">Education &amp; courses</h2>
+      {education.map((item) => (
+        <div class="resume-item">
+          <p class="resume-line"><strong>{item.degree} · {item.school}</strong><span>{item.period} · {item.detail}</span></p>
+          {item.note && <ul><li>{item.note}</li></ul>}
+        </div>
+      ))}
+      {courses.length > 0 && <p>{courses.map((c) => `${c.name} (${c.issuer})`).join(' · ')}</p>}
+    </section>
+  </main>
+</Base>

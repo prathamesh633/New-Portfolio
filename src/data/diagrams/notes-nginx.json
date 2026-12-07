@@ -1,0 +1,21 @@
+{
+  "title": "Architecture: React and Django notes app behind an Nginx reverse proxy",
+  "description": "All browser traffic enters over HTTPS through Nginx, which runs in a Docker Compose stack together with the app. Nginx serves the React single-page app for the root path with caching headers, and proxies requests under /api to the Django REST API, which stores notes in a database. Nginx also terminates TLS and applies rate limiting.",
+  "size": [960, 340],
+  "zones": [
+    { "x": 210, "y": 20, "w": 730, "h": 304, "label": "Docker Compose stack" }
+  ],
+  "nodes": [
+    { "id": "users", "x": 20, "y": 142, "title": "Browser", "sub": "HTTPS", "note": "All traffic enters through one HTTPS endpoint." },
+    { "id": "nginx", "x": 240, "y": 142, "title": "Nginx", "sub": "reverse proxy", "note": "Single entry point: terminates TLS, sets caching headers for static assets, rate-limits clients and routes /api to Django. <span class=\"ph\">[CONFIRM: rate-limit values and certificate source]</span>" },
+    { "id": "react", "x": 480, "y": 62, "title": "React SPA", "sub": "static build", "note": "Single-page frontend. <span class=\"ph\">[CONFIRM: served as static files by Nginx, or from its own container]</span>" },
+    { "id": "django", "x": 480, "y": 222, "title": "Django API", "sub": "REST · /api routes", "note": "REST API for the notes. Runs under Gunicorn on port 8000, and runs database migrations on start." },
+    { "id": "db", "x": 720, "y": 222, "title": "Database", "sub": "notes data", "note": "MySQL, with data kept in a bind-mounted directory on the host so it survives restarts." }
+  ],
+  "edges": [
+    { "from": "users", "to": "nginx", "d": "M170 170H238", "label": "HTTPS", "lx": 204, "ly": 162 },
+    { "from": "nginx", "to": "react", "d": "M390 160H430V90H478", "label": "/  (cached)", "lx": 438, "ly": 142, "anchor": "start" },
+    { "from": "nginx", "to": "django", "d": "M390 180H430V250H478", "label": "/api", "lx": 438, "ly": 220, "anchor": "start" },
+    { "from": "django", "to": "db", "d": "M630 250H718" }
+  ]
+}

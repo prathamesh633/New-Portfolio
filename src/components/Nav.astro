@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { navLinks } from '../lib/nav';
+import { url } from '../lib/text';
+import { person } from '../data/site';
+---
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav wrap">
+  <div class="nav-bar">
+    <a class="brand" href={url()} aria-label={`${person.name}, home`}>
+      <span class="brand-mark" aria-hidden="true">PB</span>
+      <span>{person.name}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        {navLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm nav-resume" href={url(person.resumeFile)} download>
+        Resume <Icon name="download" />
+      </a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch colour theme">
+        <Icon name="moon" />
+        <Icon name="sun" />
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+    {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a href={url(person.resumeFile)} download>Resume (PDF)</a>
+  </nav>
+</header>

@@ -1,0 +1,36 @@
+---
+import Chip from './Chip.astro';
+import type { Role } from '../data/site';
+import { month, rich } from '../lib/text';
+
+interface Props {
+  roles: Role[];
+}
+
+const { roles } = Astro.props;
+---
+<ol class="timeline">
+  {roles.map((role) => (
+    <li class="role" data-reveal>
+      <span class="monogram" aria-hidden="true">{role.monogram}</span>
+      <article class="card role-card">
+        <header class="role-head">
+          <h3>{role.role} <span class="role-company">· {role.company}</span></h3>
+          <p class="role-meta">
+            <span>{month(role.start)} – {month(role.end)}</span>
+            <span>{role.location}</span>
+            <span set:html={rich(role.mode)} />
+          </p>
+        </header>
+        <p class="role-summary" set:html={rich(role.summary)} />
+        <ul class="role-points">
+          {role.bullets.map((bullet) => <li set:html={rich(bullet)} />)}
+        </ul>
+        <div class="role-tools">
+          <p class="eyebrow">Technologies &amp; tools</p>
+          <Chip items={role.tools} />
+        </div>
+      </article>
+    </li>
+  ))}
+</ol>

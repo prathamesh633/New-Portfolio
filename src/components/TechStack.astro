@@ -1,0 +1,33 @@
+---
+import type { SkillGroup } from '../data/site';
+import { iconPath } from '../lib/icons';
+
+interface Props {
+  groups: SkillGroup[];
+}
+
+const { groups } = Astro.props;
+const initials = (name: string) => name.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
+---
+<div class="stack-groups">
+  {groups.map((group) => (
+    <div class="stack-group" data-reveal>
+      <h3>{group.name}</h3>
+      <ul class="tool-list">
+        {group.skills.map((skill) => {
+          const path = iconPath(skill.icon);
+          return (
+            <li class="tool">
+              {path ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path} /></svg>
+              ) : (
+                <span class="tool-mono" aria-hidden="true">{skill.short ?? initials(skill.name)}</span>
+              )}
+              {skill.name}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</div>

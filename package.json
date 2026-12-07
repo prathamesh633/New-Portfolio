@@ -1,0 +1,44 @@
+{
+  "name": "prathamesh-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Personal portfolio of Prathamesh Bhujade: an Astro static site, built and deployed by GitHub Actions.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:types",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:types": "astro check",
+    "lint:html": "html-validate \"dist/**/*.html\"",
+    "check": "npm run lint && npm run build && npm run lint:html",
+    "check:content": "node scripts/check-content.mjs",
+    "github:cache": "node scripts/github-cache.mjs",
+    "og": "node scripts/og.mjs",
+    "resume": "node scripts/resume.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@eslint/js": "^10.0.1",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "astro": "~7.3.8",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.4.0",
+    "lenis": "^1.3.30",
+    "motion": "^15.0.1",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.40.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}

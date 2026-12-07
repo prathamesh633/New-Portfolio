@@ -1,0 +1,75 @@
+---
+// Decorative: original, generic config snippets drifting behind the hero.
+// aria-hidden, faded under the text, and static under prefers-reduced-motion.
+const k = (word: string) => `<span class="k">${word}</span>`;
+
+const snippets = [
+  `${k('resource')} "aws_eks_node_group" "apps" {
+  cluster_name    = aws_eks_cluster.main.name
+  instance_types  = ["t3.medium"]
+  scaling_config {
+    min_size     = 2
+    desired_size = 3
+    max_size     = 6
+  }
+}`,
+  `${k('apiVersion')}: apps/v1
+${k('kind')}: Deployment
+spec:
+  replicas: 3
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+  template:
+    spec:
+      containers:
+        - name: api
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }`,
+  `${k('on')}:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+      - run: helm upgrade --install api ./chart`,
+  `${k('FROM')} python:3.12-alpine AS build
+${k('RUN')} pip install --prefix=/install -r requirements.txt
+
+${k('FROM')} python:3.12-alpine
+${k('COPY')} --from=build /install /usr/local
+${k('USER')} 10001
+${k('HEALTHCHECK')} CMD wget -qO- localhost:8080/healthz
+${k('CMD')} ["gunicorn", "app:app"]`,
+  `$ terraform plan -out tfplan
+  Plan: 4 to add, 1 to change, 0 to destroy.
+$ kubectl rollout status deploy/api
+  deployment "api" successfully rolled out
+$ kubectl get hpa
+  NAME   TARGETS   MINPODS   MAXPODS
+  api    41%/70%   2         6`,
+  `groups:
+  - name: availability
+    rules:
+      - ${k('alert')}: HighErrorRate
+        expr: rate(http_errors_total[5m]) > 0.05
+        for: 10m
+        labels:
+          severity: page`,
+];
+
+// Three columns; each is doubled so the upward loop is seamless.
+const columns = [0, 1, 2].map((c) => snippets.filter((_, i) => i % 3 === c));
+---
+<div class="code-drift" aria-hidden="true">
+  {columns.map((column) => (
+    <div class="code-col">
+      {[...column, ...column].map((code) => <pre set:html={code} />)}
+    </div>
+  ))}
+</div>

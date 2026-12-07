@@ -1,0 +1,90 @@
+# Lint, type-check, build, validate and audit every push and pull request.
+# Only master deploys and only the built dist/ directory is published. The
+# content gate lists any [ADD …] placeholders left; it warns by default and
+# blocks the deploy once the repo variable STRICT_CONTENT_GATE is 'true'.
+name: CI/CD
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  # Daily rebuild so the GitHub activity section stays current.
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Cancel superseded PR runs, but never cancel a deploy in progress.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Lint, build, validate, audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint and type-check (ESLint, Stylelint, astro check)
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Validate HTML
+        run: npm run lint:html
+
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.16.x autorun
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          retention-days: 14
+
+      # Release gate: lists pages with placeholders left. Non-blocking until
+      # the repo variable STRICT_CONTENT_GATE is set to 'true'.
+      - name: Content gate
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        continue-on-error: ${{ vars.STRICT_CONTENT_GATE != 'true' }}
+        run: npm run check:content
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
