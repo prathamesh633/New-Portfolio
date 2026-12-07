@@ -2,10 +2,7 @@
 import Icon from './Icon.astro';
 import { navLinks } from '../lib/nav';
 import { url } from '../lib/text';
-import { build } from '../lib/build';
 import { person } from '../data/site';
-
-const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
@@ -20,9 +17,5 @@ const year = new Date().getFullYear();
       <li><a href={person.linkedin}><Icon name="linkedin" /> LinkedIn</a></li>
       <li><a href={`mailto:${person.email}`}><Icon name="mail" /> Email</a></li>
     </ul>
-    <div class="footer-base">
-      <p>© {year} {person.name}</p>
-      <p>build <a href={build.commitUrl}>{build.shortSha}</a> · {build.date} · <a href={person.sourceRepo}>source</a></p>
-    </div>
   </div>
 </footer>

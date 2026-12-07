@@ -38,20 +38,12 @@ const filters = [
 const months = experience.reduce((sum, role) => sum + monthsBetween(role.start, role.end), 0);
 const stats: Stat[] = [
   { value: Math.floor(months / 12), suffix: '+', label: 'years in DevOps roles' },
+  { value: experience.length, label: 'companies' },
+  { value: 35, label: 'microservices containerised' },
   { value: projects.length, label: 'projects documented here' },
-  { value: 200, suffix: '+', label: 'deployment workflows migrated' },
-  { value: '[ADD NUMBER]', label: 'certifications' },
 ];
 
 const resume = url(person.resumeFile);
-const pipeline = [
-  ['lint', 'ESLint, Stylelint, astro check'],
-  ['build', 'Astro → static dist/'],
-  ['validate', 'html-validate on every page'],
-  ['audit', 'Lighthouse CI ≥ 90'],
-  ['gate', 'no placeholders left'],
-  ['deploy', 'GitHub Pages, master only'],
-];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -61,8 +53,9 @@ const jsonLd = {
   url: new URL(url(), Astro.site).href,
   email: `mailto:${person.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Nagpur', addressRegion: 'Maharashtra', addressCountry: 'IN' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'G.H. Raisoni College of Engineering' },
-  knowsAbout: ['CI/CD', 'Kubernetes', 'Terraform', 'AWS', 'GitHub Actions', 'Prometheus', 'Docker'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'D. Y. College of Engineering, Pune' },
+  knowsAbout: ['Azure', 'AWS', 'Kubernetes', 'AKS', 'Helm', 'CI/CD', 'Docker', 'Terraform', 'Ansible'],
+  hasCredential: credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, url: c.url })),
   sameAs: [person.linkedin, person.github],
 };
 ---
@@ -131,19 +124,19 @@ const jsonLd = {
             {education.map((item) => (
               <li>
                 <h4>{item.degree}</h4>
-                <p class="cred-meta">{item.school} · {item.period} · {item.detail}</p>
+                <p class="cred-meta">{[item.school, item.period, item.detail].filter(Boolean).join(' · ')}</p>
                 {item.note && <p>{item.note}</p>}
               </li>
             ))}
           </ul>
         </div>
         <div class="card cred-block" data-reveal>
-          <h3 class="eyebrow">Certifications &amp; courses</h3>
+          <h3 class="eyebrow">Certifications</h3>
           <ul class="cred-list">
             {credentials.map((item) => (
               <li>
                 <h4 set:html={rich(item.name)} />
-                <p class="cred-meta"><Fragment set:html={rich(item.issuer)} /> · <Fragment set:html={rich(item.year)} /></p>
+                <p class="cred-meta">{[item.issuer, item.year].filter(Boolean).join(' · ')}</p>
                 {item.url ? <a class="arrow-link" href={item.url}>Credential <Icon name="external" /></a> : item.note && <p set:html={rich(item.note)} />}
               </li>
             ))}
@@ -167,31 +160,6 @@ const jsonLd = {
           </dl>
         </aside>
       </div>
-
-      <div class="card build-block" data-reveal>
-        <div class="build-head">
-          <p class="eyebrow">Proof of work</p>
-          <h3>How I built and deploy this portfolio</h3>
-          <p class="prose">
-            This site runs like a small production service. Every push and pull request goes through the pipeline below;
-            only <code>master</code> deploys, and a release gate refuses to ship while any placeholder is left.
-          </p>
-        </div>
-        <ol class="pipeline-flow">
-          {pipeline.map(([stage, detail]) => (
-            <li><b class="status">{stage}</b><span>{detail}</span></li>
-          ))}
-        </ol>
-        <dl class="build-facts">
-          <div><dt class="eyebrow">Stack</dt><dd>Astro, TypeScript, hand-written CSS</dd></div>
-          <div><dt class="eyebrow">CI/CD</dt><dd>GitHub Actions, one workflow</dd></div>
-          <div><dt class="eyebrow">Hosting</dt><dd>GitHub Pages</dd></div>
-        </dl>
-        <div class="btn-row">
-          <Button href={person.sourceRepo} icon="external">Source on GitHub</Button>
-          <Button href={`${person.sourceRepo}/actions/workflows/ci.yml`} icon="external">Pipeline runs</Button>
-        </div>
-      </div>
     </Section>
 
     <Section
@@ -213,8 +181,7 @@ const jsonLd = {
         <div class="about-main">
           <p class="status eyebrow">{person.availability}</p>
           <p class="lede">
-            Hiring for a DevOps or platform role? Email is the fastest way to reach me. I'm open to full-time work,
-            remote or with relocation.
+            Hiring for a DevOps or platform role? Email is the fastest way to reach me.
           </p>
           <div class="btn-row">
             <Button href={`mailto:${person.email}`} variant="primary" icon="mail">Email me</Button>
@@ -233,7 +200,7 @@ const jsonLd = {
           </div>
           <div class="contact-row">
             <dt>LinkedIn</dt>
-            <dd><a href={person.linkedin}>linkedin.com/in/prathamesh633</a></dd>
+            <dd><a href={person.linkedin}>linkedin.com/in/prathamesh-bhujade</a></dd>
           </div>
           <div class="contact-row">
             <dt>GitHub</dt>

@@ -377,20 +377,8 @@
   align-items: center;
 }
 
-.footer-base {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  justify-content: space-between;
-  padding-top: var(--space-5);
-  border-top: var(--border);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-}
-
 @media (width >= 48rem) {
   .footer-grid { grid-template-columns: 1fr auto; }
-  .footer-base { grid-column: 1 / -1; }
 }
 
 /* FilterTabs */

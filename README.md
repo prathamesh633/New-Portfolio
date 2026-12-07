@@ -26,7 +26,6 @@ All of it is one workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml
 - The content gate (`scripts/check-content.mjs`) lists every page that still has a placeholder. It only warns for now; set the repository variable `STRICT_CONTENT_GATE` to `true` (Settings → Secrets and variables → Actions → Variables) to make it block deploys.
 - Only `dist/` is published. The deploy job is the only one with `pages: write` / `id-token: write`; everything else is read-only.
 - A daily scheduled run rebuilds the site so the GitHub activity heatmap stays current.
-- Every page footer shows the commit SHA it was built from.
 
 ### GitHub activity
 
@@ -54,10 +53,10 @@ Almost everything is in one typed file, **[`src/data/site.ts`](src/data/site.ts)
 | Architecture diagrams | `src/data/diagrams/<name>.json` (nodes, edges, zones) |
 | Colours, type scale, spacing | `src/styles/tokens.css` |
 | Components | `src/components/` (Section, Button, Chip, FeaturedProject, ProjectCard, FilterTabs, Timeline, …) |
-| Résumé PDF | content comes from `site.ts`; regenerate with `npm run build && npm run resume` |
+| Résumé PDF | replace `public/Prathamesh-Bhujade-Resume.pdf` |
 | Social card image | `scripts/og-card.html`, then `npm run og` |
 
-Anything not yet known is written as `[ADD …]` or `[CONFIRM …]`. It renders as a visible placeholder on the site, is left out of the résumé, and is listed by the content gate until replaced.
+Anything not yet known is written as `[ADD …]` or `[CONFIRM …]`. It renders as a visible placeholder on the site and is listed by the content gate until replaced.
 
 To feature a different project, set `featured: true` on it in `site.ts`. A project with a `caseStudy` gets its own page at `/projects/<slug>/`.
 

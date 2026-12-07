@@ -19,7 +19,6 @@ const { roles } = Astro.props;
           <p class="role-meta">
             <span>{month(role.start)} – {month(role.end)}</span>
             <span>{role.location}</span>
-            <span set:html={rich(role.mode)} />
           </p>
         </header>
         <p class="role-summary" set:html={rich(role.summary)} />

@@ -36,7 +36,6 @@ export interface Role {
   start: string; // YYYY-MM
   end: string | null; // null = present
   location: string;
-  mode: string;
   summary: string;
   bullets: string[];
   tools: string[];
@@ -46,14 +45,14 @@ export interface Education {
   degree: string;
   school: string;
   period: string;
-  detail: string;
+  detail?: string;
   note?: string;
 }
 
 export interface Credential {
   name: string;
   issuer: string;
-  year: string;
+  year?: string;
   url?: string;
   note?: string;
 }
@@ -113,99 +112,113 @@ export const person: Person = {
   name: 'Prathamesh Bhujade',
   title: 'DevOps Engineer',
   location: 'Nagpur, Maharashtra, India',
-  tagline: 'I build CI/CD pipelines and container platforms, and the monitoring that says when they break.',
+  tagline: 'I build secure cloud platforms on Azure and AWS, and the CI/CD pipelines that ship to them.',
   intro:
-    'I co-own the CI/CD platform used by 50+ engineers at BizTranSights Solutions. Looking for a full-time DevOps or platform engineering role, remote or with relocation.',
-  summary: 'DevOps engineer who co-owns the CI/CD platform used by 50+ engineers at BizTranSights Solutions.',
+    'DevOps engineer with hands-on experience across Azure and AWS: private AKS and Azure architectures, Helm, Kubernetes RBAC and SSO, and automated CI/CD with Bitbucket, GitHub Actions, GitLab and Docker.',
+  summary:
+    'DevOps engineer with hands-on experience in Azure and AWS, specialising in cloud infrastructure, containerisation, Kubernetes and CI/CD automation.',
   email: 'prathameshbhujade@outlook.com',
-  linkedin: 'https://linkedin.com/in/prathamesh633',
+  linkedin: 'https://www.linkedin.com/in/prathamesh-bhujade/',
   github: 'https://github.com/prathamesh633',
   githubUser: 'prathamesh633',
-  availability: 'Available for DevOps and platform roles',
+  availability: 'Open to DevOps and platform roles',
   resumeFile: 'Prathamesh-Bhujade-Resume.pdf',
   sourceRepo: gh('New-Portfolio'),
 };
 
 export const experience: Role[] = [
   {
-    company: 'BizTranSights Solutions LLP',
-    monogram: 'BT',
-    role: 'Cloud DevOps Intern',
-    start: '2025-09',
+    company: 'Konverge AI',
+    monogram: 'KA',
+    role: 'Assistant Engineer – DevOps',
+    start: '2025-12',
     end: null,
     location: 'Nagpur, Maharashtra',
-    mode: '[ADD: on-site / remote / hybrid]',
-    summary: 'Co-own the company CI/CD platform used by 50+ engineers.',
+    summary: 'Secure, private Azure and AKS infrastructure for AI workloads, plus CI/CD and production support across Azure and AWS.',
     bullets: [
-      'Led the migration of <strong>200+ deployment workflows</strong> to GitHub Actions.',
-      'Cut build times by <strong>40%</strong>, making it possible to deploy <strong>5 times a day</strong>.',
-      '[ADD OUTCOME: a third result from this role, with a number]',
+      'Deployed a secure Azure architecture for an AI chatbot, integrating <strong>8+ Azure services</strong>, with private networking via Private Endpoints and Azure Key Vault.',
+      'Built end-to-end CI/CD pipelines with Bitbucket and Docker, achieving <strong>99.9% production uptime</strong>, and integrated Black Duck SAST/SCA scanning.',
+      'Contributed to the migration from Azure Container Apps to <strong>private AKS</strong>, deploying with Helm and designing PV/PVC storage on Azure Blob (NFS and SMB).',
+      'Implemented SSO for Argo Workflows with Azure App Registration and Kubernetes RBAC (Service Accounts, ClusterRoles, RoleBindings) for Admin and Read-Only access.',
+      'Maintained an internal employee portal on AWS with <strong>5+ deployments a month</strong>, and resolved <strong>10+ incidents</strong> across 2 environments.',
     ],
-    tools: ['GitHub Actions', 'AWS', 'Docker'],
+    tools: ['Azure', 'AKS', 'Helm', 'Bitbucket Pipelines', 'Docker', 'Key Vault', 'Black Duck', 'AWS', 'PostgreSQL'],
   },
   {
-    company: 'Hisan Labs Pvt. Ltd.',
+    company: 'BizTranSights Solutions LLP',
+    monogram: 'BT',
+    role: 'Cloud DevOps Engineer',
+    start: '2025-09',
+    end: '2025-11',
+    location: 'Nagpur, Maharashtra',
+    summary: 'Container setup, reverse proxy and AWS automation for a wellness application.',
+    bullets: [
+      'Set up multi-container orchestration with Docker Compose and custom Docker networks to isolate services.',
+      'Configured an Nginx reverse proxy, improving application security and performance by <strong>~25%</strong>.',
+      'Automated deletion of outdated backup schemas with Python and AWS Lambda, cutting storage costs by <strong>30%</strong>.',
+      'Wrote Ansible playbooks and roles for reusable configuration of AWS services.',
+    ],
+    tools: ['Docker Compose', 'Nginx', 'AWS Lambda', 'Python', 'Ansible'],
+  },
+  {
+    company: 'HisanLabs Pvt. Ltd.',
     monogram: 'HL',
-    role: 'DevOps Engineer Intern',
+    role: 'DevOps Engineer',
     start: '2024-09',
     end: '2025-06',
     location: 'Pune, Maharashtra',
-    mode: '[ADD: on-site / remote / hybrid]',
-    summary: 'Containerised legacy applications and built their configuration management and monitoring.',
+    summary: 'CI/CD and containers for a real-estate CRM built from 35 microservices.',
     bullets: [
-      'Containerised legacy multi-tier web applications with Docker.',
-      'Wrote <strong>30+ Ansible playbooks</strong> for configuration management and Linux hardening.',
-      'Built Prometheus and Grafana dashboards and alerts that reduced mean time to detect (MTTD) by <strong>25%</strong>.',
+      'Designed Jenkins pipelines for build, test and deploy, reducing release cycles by <strong>50%</strong>.',
+      'Containerised <strong>35 microservices</strong> with Docker and cut image sizes by <strong>50%</strong>, managing private registries.',
+      'Automated CI/CD and cloud infrastructure, reducing manual setup time by <strong>60%</strong> and deployment failures by <strong>60%</strong>.',
+      'Built multi-branch pipelines triggered by GitHub webhooks, removing manual build triggers entirely.',
     ],
-    tools: ['Docker', 'Ansible', 'Prometheus', 'Grafana', 'Linux'],
+    tools: ['Jenkins', 'Docker', 'GitHub', 'Microservices'],
   },
 ];
 
 export const education: Education[] = [
   {
-    degree: 'B.Tech, Electronics & Telecommunication',
-    school: 'G.H. Raisoni College of Engineering',
+    degree: 'Bachelor of Engineering, Electronics & Communication Engineering',
+    school: 'D. Y. College of Engineering, Pune',
     period: '2020 – 2024',
-    detail: 'CGPA 7.86',
-    note: 'Founded the college Cloud Computing Club; ran 3 hands-on DevOps workshops and a 30-student Docker and Kubernetes bootcamp.',
   },
 ];
 
 export const credentials: Credential[] = [
   {
-    name: '[ADD CERTIFICATION, e.g. AWS, CKA or Terraform Associate]',
-    issuer: '[ADD ISSUER]',
-    year: '[ADD YEAR]',
-    note: '[ADD CREDENTIAL LINK]',
-  },
-  { name: 'Google IT Automation with Python', issuer: 'Coursera', year: '[ADD YEAR]', note: '[ADD CREDENTIAL LINK]' },
-  {
-    name: 'Git, automated troubleshooting and CI/CD foundations',
-    issuer: 'Linux Foundation',
-    year: '[ADD YEAR]',
-    note: '[ADD COURSE NAMES + LINKS]',
+    name: 'Microsoft Certified: Azure Fundamentals (AZ-900)',
+    issuer: 'Microsoft',
+    url: 'https://learn.microsoft.com/api/credentials/share/en-us/PrathameshBhujade-0460/A2609E0C158ABD08?sharingId=DE8C9C33279DCD28',
   },
 ];
 
 export const about = {
   paragraphs: [
-    'I studied Electronics and Telecommunication at G.H. Raisoni College of Engineering, where I started the Cloud Computing Club and ran a Docker and Kubernetes bootcamp for 30 students.',
-    "Since then I've worked on the parts of shipping software that users never see: CI pipelines, container builds, configuration management, dashboards and alerts.",
-    '[ADD 2–3 SENTENCES IN YOUR OWN WORDS: how you approach reliability, automation and delivery, and one thing outside work]',
+    'I studied Electronics and Communication Engineering at D. Y. College of Engineering, Pune, and have worked in DevOps since 2024, across a product startup, a consultancy and now an AI company.',
+    'Most of my work is on Azure and AWS: private networking, AKS with Helm, Kubernetes RBAC and SSO, and CI/CD pipelines in Bitbucket, GitHub Actions, GitLab and Jenkins.',
+    'I care about deployment environments that are reliable, secure by default and easy to troubleshoot in production.',
   ],
   snapshot: [
-    ['Based in', 'Nagpur, India · open to remote or relocation'],
-    ['Now', 'Cloud DevOps Intern, BizTranSights'],
-    ['Focus', 'CI/CD, Kubernetes, observability'],
-    ['Education', 'B.Tech E&TC, 2024'],
-    ['Community', 'Founded the college Cloud Computing Club'],
+    ['Based in', 'Nagpur, India'],
+    ['Now', 'Assistant Engineer – DevOps, Konverge AI'],
+    ['Focus', 'Azure, AWS, Kubernetes, CI/CD'],
+    ['Certified', 'Azure Fundamentals (AZ-900)'],
+    ['Education', 'B.E. Electronics & Communication, 2024'],
   ] as [string, string][],
 };
 
 export const skills: SkillGroup[] = [
   {
     name: 'Cloud',
-    skills: [{ name: 'AWS', short: 'AWS' }, { name: 'Azure', short: 'AZ' }, { name: 'Google Cloud', icon: 'googlecloud' }],
+    skills: [
+      { name: 'AWS', short: 'AWS' },
+      { name: 'Azure', short: 'AZ' },
+      { name: 'AKS', short: 'AKS' },
+      { name: 'Lambda', short: 'λ' },
+      { name: 'CloudFront', short: 'CF' },
+    ],
   },
   {
     name: 'Containers & orchestration',
@@ -213,7 +226,7 @@ export const skills: SkillGroup[] = [
       { name: 'Docker', icon: 'docker' },
       { name: 'Kubernetes', icon: 'kubernetes' },
       { name: 'Helm', icon: 'helm' },
-      { name: 'ArgoCD', icon: 'argo' },
+      { name: 'Docker Swarm', short: 'SW' },
     ],
   },
   {
@@ -226,41 +239,39 @@ export const skills: SkillGroup[] = [
   {
     name: 'CI/CD',
     skills: [
-      { name: 'GitHub Actions', icon: 'githubactions' },
-      { name: 'GitLab CI', icon: 'gitlab' },
-      { name: 'Bitbucket Pipelines', icon: 'bitbucket' },
       { name: 'Jenkins', icon: 'jenkins' },
+      { name: 'GitHub Actions', icon: 'githubactions' },
+      { name: 'GitLab CI/CD', icon: 'gitlab' },
+      { name: 'Bitbucket Pipelines', icon: 'bitbucket' },
+      { name: 'ArgoCD', icon: 'argo' },
     ],
   },
   {
-    name: 'Observability',
+    name: 'Monitoring & logging',
     skills: [
       { name: 'Prometheus', icon: 'prometheus' },
       { name: 'Grafana', icon: 'grafana' },
-      { name: 'Elasticsearch', icon: 'elasticsearch' },
-      { name: 'Kibana', icon: 'kibana' },
+      { name: 'ELK Stack', icon: 'elasticstack' },
       { name: 'CloudWatch', short: 'CW' },
     ],
   },
   {
-    name: 'Security',
+    name: 'Networking & security',
     skills: [
+      { name: 'Load balancers (ALB, NLB)', short: 'LB' },
+      { name: 'WAF', short: 'WAF' },
+      { name: 'DNS, TCP/IP, VPN', short: 'NET' },
+      { name: 'Black Duck', short: 'BD' },
       { name: 'Trivy', icon: 'trivy' },
       { name: 'SonarQube', icon: 'sonarqubeserver' },
-      { name: 'Snyk', icon: 'snyk' },
-      { name: 'Checkov', short: 'CK' },
-      { name: 'tfsec', short: 'TF' },
     ],
   },
   {
-    name: 'OS & scripting',
+    name: 'Scripting',
     skills: [
-      { name: 'Linux', icon: 'linux' },
-      { name: 'Ubuntu', icon: 'ubuntu' },
-      { name: 'RHEL', icon: 'redhat' },
       { name: 'Bash', icon: 'gnubash' },
       { name: 'Python', icon: 'python' },
-      { name: 'Nginx', icon: 'nginx' },
+      { name: 'PowerShell', short: 'PS' },
     ],
   },
   {
@@ -268,14 +279,18 @@ export const skills: SkillGroup[] = [
     skills: [
       { name: 'Git', icon: 'git' },
       { name: 'GitHub', icon: 'github' },
+      { name: 'GitLab', icon: 'gitlab' },
+      { name: 'Bitbucket', icon: 'bitbucket' },
     ],
   },
   {
-    name: 'Databases',
+    name: 'Operating systems',
     skills: [
-      { name: 'MySQL', icon: 'mysql' },
-      { name: 'PostgreSQL', icon: 'postgresql' },
-      { name: 'Amazon RDS', short: 'RDS' },
+      { name: 'Linux', icon: 'linux' },
+      { name: 'Ubuntu', icon: 'ubuntu' },
+      { name: 'CentOS', icon: 'centos' },
+      { name: 'Debian', icon: 'debian' },
+      { name: 'Windows', short: 'WIN' },
     ],
   },
 ];

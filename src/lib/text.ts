@@ -39,5 +39,6 @@ export function monthsBetween(start: string, end: string | null): number {
   const [sy, sm] = start.split('-').map(Number);
   const now = new Date();
   const [ey, em] = end ? end.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
-  return (ey - sy) * 12 + (em - sm);
+  // Inclusive: Sep–Nov counts as 3 months.
+  return (ey - sy) * 12 + (em - sm) + 1;
 }
