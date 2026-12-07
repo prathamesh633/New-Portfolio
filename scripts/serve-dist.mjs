@@ -1,5 +1,5 @@
-// Minimal static server for dist/ under the site's base path (/New-Portfolio/),
-// used by Lighthouse CI and the résumé PDF script. Text is gzipped, as on GitHub Pages.
+// Minimal static server for dist/ at the site root,
+// used by Lighthouse CI. Text is gzipped, as on GitHub Pages.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const DIST = path.resolve(import.meta.dirname, '..', 'dist');
-const BASE = '/New-Portfolio/';
+const BASE = '/';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',

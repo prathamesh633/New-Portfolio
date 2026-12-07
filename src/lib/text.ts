@@ -19,7 +19,7 @@ export function plain(text: string): string {
   return text.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
 }
 
-/** Site-relative URL that respects the deploy base path (/New-Portfolio/). */
+/** Site-relative URL that respects the deploy base path (BASE_URL). */
 export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   return base + path.replace(/^\//, '');

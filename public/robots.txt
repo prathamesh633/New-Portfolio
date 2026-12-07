@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prathamesh633.github.io/New-Portfolio/sitemap-index.xml
+Sitemap: https://prathameshbhujade.cloud/sitemap-index.xml

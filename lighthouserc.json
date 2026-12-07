@@ -4,8 +4,8 @@
       "startServerCommand": "node scripts/serve-dist.mjs 4322",
       "startServerReadyPattern": "Serving dist",
       "url": [
-        "http://localhost:4322/New-Portfolio/",
-        "http://localhost:4322/New-Portfolio/projects/eks-gitops/"
+        "http://localhost:4322/",
+        "http://localhost:4322/projects/eks-gitops/"
       ],
       "numberOfRuns": 3
     },

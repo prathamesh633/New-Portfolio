@@ -26,7 +26,7 @@ interface Props {
 }
 
 const { title, description, ogTitle = title, noindex = false, jsonLd, bodyClass, chrome = true } = Astro.props;
-const site = Astro.site ?? new URL('https://prathamesh633.github.io');
+const site = Astro.site ?? new URL('https://prathameshbhujade.cloud');
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL(url('og.png'), site).href;
 ---

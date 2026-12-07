@@ -4,7 +4,7 @@
 
 Personal site of a DevOps engineer: featured case studies with architecture diagrams, a filterable project grid, experience, tech stack, GitHub activity and contact details.
 
-**Live:** https://prathamesh633.github.io/New-Portfolio/
+**Live:** https://prathameshbhujade.cloud/
 
 ## How this site is built and deployed
 
@@ -37,7 +37,7 @@ Requires Node 22.12+ (see `.nvmrc`).
 
 ```sh
 npm ci
-npm run dev             # dev server at http://localhost:4321/New-Portfolio/
+npm run dev             # dev server at http://localhost:4321/
 npm run check           # lint + types + build + HTML validation (CI minus Lighthouse)
 npm run check:content   # the release gate: lists placeholders left per page
 npm run preview         # serve the production build

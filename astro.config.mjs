@@ -1,10 +1,9 @@
-// Static site for GitHub Pages, served from /New-Portfolio/.
+// Static site for GitHub Pages, served from the custom domain root.
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://prathamesh633.github.io',
-  base: '/New-Portfolio',
+  site: 'https://prathameshbhujade.cloud',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
